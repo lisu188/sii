@@ -61,9 +61,8 @@ public class ProductService {
       throw new ProductNotFoundException(normalizedId);
     }
 
-    ProductEntity product = new ProductEntity(
-        normalizedId,
-        normalizeName(productEntity.getProductName()));
+    ProductEntity product =
+        new ProductEntity(normalizedId, normalizeName(productEntity.getProductName()));
     return productRepository.saveOrUpdate(normalizedId, product);
   }
 
@@ -73,11 +72,13 @@ public class ProductService {
     }
 
     return productEntities.stream()
-        .map(productEntity -> {
-          String id = normalizeRequiredId(productEntity.getProductId());
-          ProductEntity product = new ProductEntity(id, normalizeName(productEntity.getProductName()));
-          return productRepository.saveOrUpdate(id, product);
-        })
+        .map(
+            productEntity -> {
+              String id = normalizeRequiredId(productEntity.getProductId());
+              ProductEntity product =
+                  new ProductEntity(id, normalizeName(productEntity.getProductName()));
+              return productRepository.saveOrUpdate(id, product);
+            })
         .collect(Collectors.toList());
   }
 

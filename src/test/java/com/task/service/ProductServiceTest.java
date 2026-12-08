@@ -21,9 +21,8 @@ class ProductServiceTest {
   @Test
   void saveOrUpdateAll() {
     ProductService productService = new ProductService(new ProductRepositoryImpl());
-    List<ProductEntity> productEntities = List.of(
-        new ProductEntity("1", "Gaming Laptop"),
-        new ProductEntity("4", "Tablet"));
+    List<ProductEntity> productEntities =
+        List.of(new ProductEntity("1", "Gaming Laptop"), new ProductEntity("4", "Tablet"));
 
     List<ProductEntity> savedProducts = productService.saveOrUpdateAll(productEntities);
 
