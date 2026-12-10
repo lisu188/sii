@@ -38,15 +38,13 @@ public class ProductController {
   @PostMapping
   public ResponseEntity<ProductEntity> create(@Valid @RequestBody ProductEntity productEntity) {
     ProductEntity createdProduct = productService.create(productEntity);
-    return ResponseEntity
-        .created(URI.create("/products/" + createdProduct.getProductId()))
+    return ResponseEntity.created(URI.create("/products/" + createdProduct.getProductId()))
         .body(createdProduct);
   }
 
   @PutMapping("/{id}")
   public ProductEntity update(
-      @PathVariable("id") String id,
-      @Valid @RequestBody ProductEntity productEntity) {
+      @PathVariable("id") String id, @Valid @RequestBody ProductEntity productEntity) {
     return productService.update(id, productEntity);
   }
 
